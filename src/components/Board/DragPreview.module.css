@@ -1,0 +1,8 @@
+.preview {
+  position: absolute;
+  background: var(--color-preview);
+  border: 2px solid var(--color-preview-border);
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 5;
+}

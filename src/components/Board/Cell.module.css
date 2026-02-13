@@ -1,0 +1,21 @@
+.cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid var(--color-grid-line);
+  border-bottom: 1px solid var(--color-grid-line);
+  background: transparent;
+  min-width: 0;
+  min-height: 0;
+}
+
+.clueNumber {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(10px, 3.5vw, 18px);
+  font-weight: 600;
+  color: var(--color-text);
+  pointer-events: none;
+  line-height: 1;
+}

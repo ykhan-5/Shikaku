@@ -1,0 +1,19 @@
+.rect {
+  position: absolute;
+  border: 2px solid;
+  border-radius: 3px;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  z-index: 1;
+}
+
+.rect.selected {
+  border-width: 3px;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3);
+  z-index: 3;
+}
+
+.rect.hinted {
+  border-style: dashed;
+}

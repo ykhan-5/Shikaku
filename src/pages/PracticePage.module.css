@@ -1,0 +1,53 @@
+.picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 24px;
+  padding: 24px;
+}
+
+.pickerTitle {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.pickerGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 100%;
+  max-width: 300px;
+}
+
+.difficultyBtn {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.difficultyBtn:hover {
+  border-color: var(--color-accent);
+  background: var(--color-bg);
+}
+
+.diffLabel {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.backBtn {
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.backBtn:hover {
+  color: var(--color-text);
+}
