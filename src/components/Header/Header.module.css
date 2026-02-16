@@ -29,6 +29,9 @@
 
 .center {
   flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .timer {
@@ -37,28 +40,44 @@
   font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--color-text);
-  tabular-nums: true;
   font-variant-numeric: tabular-nums;
+}
+
+.pauseBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.pauseBtn:hover {
+  background: var(--color-bg);
+  color: var(--color-text);
 }
 
 .right {
   flex: 1;
   display: flex;
   justify-content: flex-end;
+  gap: 2px;
 }
 
-.settingsBtn {
+.iconBtn {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: var(--radius-sm);
   color: var(--color-text-secondary);
   transition: background 0.15s ease, color 0.15s ease;
 }
 
-.settingsBtn:hover {
+.iconBtn:hover {
   background: var(--color-bg);
   color: var(--color-text);
 }

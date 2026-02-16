@@ -1,17 +1,10 @@
 import { useGameStore } from '../../stores/gameStore';
 import styles from './Controls.module.css';
 
-interface ControlsProps {
-  onHint?: () => void;
-}
-
-export function Controls({ onHint }: ControlsProps) {
+export function Controls() {
   const undoStack = useGameStore((s) => s.undoStack);
-  const selectedId = useGameStore((s) => s.selectedRectangleId);
   const isComplete = useGameStore((s) => s.isComplete);
-  const hintsRemaining = useGameStore((s) => s.hintsRemaining);
   const undo = useGameStore((s) => s.undo);
-  const removeRectangle = useGameStore((s) => s.removeRectangle);
   const reset = useGameStore((s) => s.reset);
 
   return (
@@ -31,18 +24,20 @@ export function Controls({ onHint }: ControlsProps) {
 
       <button
         className={styles.btn}
-        onClick={() => selectedId && removeRectangle(selectedId)}
-        disabled={!selectedId || isComplete}
-        aria-label="Erase selected rectangle"
+        onClick={reset}
+        disabled={isComplete}
+        aria-label="Reset puzzle"
       >
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M20 5H9l-7 7 7 7h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Z" />
-          <line x1="18" y1="9" x2="12" y2="15" />
-          <line x1="12" y1="9" x2="18" y2="15" />
+          <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+          <path d="M21 3v5h-5" />
+          <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+          <path d="M3 21v-5h5" />
         </svg>
-        <span className={styles.label}>Erase</span>
+        <span className={styles.label}>Reset</span>
       </button>
 
+      {/* Hint button — commented out for now, may re-enable later
       <button
         className={styles.btn}
         onClick={onHint}
@@ -59,21 +54,7 @@ export function Controls({ onHint }: ControlsProps) {
           <span className={styles.badge}>{hintsRemaining}</span>
         )}
       </button>
-
-      <button
-        className={styles.btn}
-        onClick={reset}
-        disabled={isComplete}
-        aria-label="Reset puzzle"
-      >
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
-          <path d="M21 3v5h-5" />
-          <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
-          <path d="M3 21v-5h5" />
-        </svg>
-        <span className={styles.label}>Reset</span>
-      </button>
+      */}
     </div>
   );
 }

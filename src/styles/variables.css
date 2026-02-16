@@ -29,3 +29,20 @@
   --radius-md: 10px;
   --radius-lg: 16px;
 }
+
+/* Dark mode */
+[data-theme="dark"] {
+  --color-bg: #1a1a1a;
+  --color-surface: #252525;
+  --color-text: #e8e8e6;
+  --color-text-secondary: #999999;
+  --color-border: #3a3a3a;
+  --color-grid-line: #444444;
+  --color-grid-line-thick: #555555;
+  --color-accent: #5a9c6b;
+  --color-accent-hover: #4d8a5d;
+  --color-error: #e05555;
+  --color-selected: #5b9cf6;
+  --color-preview: rgba(91, 156, 246, 0.3);
+  --color-preview-border: rgba(91, 156, 246, 0.6);
+}

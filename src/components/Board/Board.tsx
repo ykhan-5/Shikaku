@@ -16,7 +16,6 @@ export function Board({ puzzle }: BoardProps) {
   const { rows, cols } = puzzle.gridSize;
 
   const rectangles = useGameStore((s) => s.rectangles);
-  const selectedId = useGameStore((s) => s.selectedRectangleId);
   const isComplete = useGameStore((s) => s.isComplete);
   const placeRectangle = useGameStore((s) => s.placeRectangle);
   const selectRectangle = useGameStore((s) => s.selectRectangle);
@@ -47,14 +46,10 @@ export function Board({ puzzle }: BoardProps) {
   const handleRectTap = useCallback(
     (id: string) => {
       if (isComplete) return;
-      if (selectedId === id) {
-        // Tap selected again → delete
-        removeRectangle(id);
-      } else {
-        selectRectangle(id);
-      }
+      // Single tap to erase
+      removeRectangle(id);
     },
-    [selectedId, selectRectangle, removeRectangle, isComplete],
+    [removeRectangle, isComplete],
   );
 
   const { preview, handlers } = useTouchDrag(
@@ -109,7 +104,7 @@ export function Board({ puzzle }: BoardProps) {
             key={rect.id}
             rect={rect}
             gridSize={puzzle.gridSize}
-            isSelected={selectedId === rect.id}
+            isSelected={false}
             onTap={handleRectTap}
           />
         ))}

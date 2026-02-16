@@ -16,9 +16,12 @@ export function useTimer() {
   const [elapsed, setElapsed] = useState(0);
   const [isRunning, setIsRunning] = useState(false);
   const rafRef = useRef<number>(0);
+  // Accumulated time from previous runs (for pause/resume)
+  const accumulatedRef = useRef(0);
 
   const start = useCallback(() => {
     const now = Date.now();
+    accumulatedRef.current = 0;
     setStartTime(now);
     setElapsed(0);
     setIsRunning(true);
@@ -32,10 +35,29 @@ export function useTimer() {
     }
   }, []);
 
+  const pause = useCallback(() => {
+    if (!isRunning || startTime === null) return;
+    accumulatedRef.current += Date.now() - startTime;
+    setIsRunning(false);
+    setStartTime(null);
+    if (rafRef.current) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = 0;
+    }
+  }, [isRunning, startTime]);
+
+  const resume = useCallback(() => {
+    if (isRunning) return;
+    const now = Date.now();
+    setStartTime(now);
+    setIsRunning(true);
+  }, [isRunning]);
+
   const resetTimer = useCallback(() => {
     setIsRunning(false);
     setStartTime(null);
     setElapsed(0);
+    accumulatedRef.current = 0;
     if (rafRef.current) {
       cancelAnimationFrame(rafRef.current);
       rafRef.current = 0;
@@ -46,7 +68,7 @@ export function useTimer() {
     if (!isRunning || startTime === null) return;
 
     const tick = () => {
-      setElapsed(Date.now() - startTime);
+      setElapsed(accumulatedRef.current + (Date.now() - startTime));
       rafRef.current = requestAnimationFrame(tick);
     };
     rafRef.current = requestAnimationFrame(tick);
@@ -63,6 +85,8 @@ export function useTimer() {
     formatted: formatTime(elapsed),
     start,
     stop,
+    pause,
+    resume,
     reset: resetTimer,
     isRunning,
   };

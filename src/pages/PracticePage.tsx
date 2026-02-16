@@ -5,6 +5,9 @@ import { Header } from '../components/Header/Header';
 import { Board } from '../components/Board/Board';
 import { Controls } from '../components/Controls/Controls';
 import { CompletionModal } from '../components/Modals/CompletionModal';
+import { PauseOverlay } from '../components/Modals/PauseOverlay';
+import { HelpModal } from '../components/Modals/HelpModal';
+import { SettingsModal } from '../components/Modals/SettingsModal';
 import { useGameStore } from '../stores/gameStore';
 import { useTimer } from '../hooks/useTimer';
 import { generatePuzzle } from '../engine/generator';
@@ -18,20 +21,35 @@ export function PracticePage() {
   const isComplete = useGameStore((s) => s.isComplete);
   const hintsUsed = useGameStore((s) => s.hintsUsed);
   const setPuzzle = useGameStore((s) => s.setPuzzle);
+  const placeRectangle = useGameStore((s) => s.placeRectangle);
   const timer = useTimer();
   const [showModal, setShowModal] = useState(false);
   const [showPicker, setShowPicker] = useState(true);
+  const [isPaused, setIsPaused] = useState(false);
+  const [showHelp, setShowHelp] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
 
   const startPuzzle = useCallback(
     (difficulty: Difficulty) => {
       const newPuzzle = generatePuzzle(difficulty);
       setPuzzle(newPuzzle, 'practice');
+
+      // Auto-place all clues with value 1
+      for (const clue of newPuzzle.clues) {
+        if (clue.value === 1) {
+          placeRectangle(
+            { row: clue.row, col: clue.col },
+            { row: clue.row, col: clue.col },
+          );
+        }
+      }
+
       setShowPicker(false);
       setShowModal(false);
       timer.reset();
       timer.start();
     },
-    [setPuzzle, timer],
+    [setPuzzle, placeRectangle, timer],
   );
 
   // Stop timer on completion
@@ -84,11 +102,39 @@ export function PracticePage() {
             title="Practice"
             subtitle={difficultyLabel}
             timer={timer.formatted}
+            onPause={!isComplete ? () => { timer.pause(); setIsPaused(true); } : undefined}
+            onHelp={() => {
+              if (!isComplete && timer.isRunning) timer.pause();
+              setShowHelp(true);
+            }}
+            onSettings={() => {
+              if (!isComplete && timer.isRunning) timer.pause();
+              setShowSettings(true);
+            }}
           />
         }
         board={<Board puzzle={puzzle} />}
         controls={<Controls />}
       />
+      {isPaused && (
+        <PauseOverlay onResume={() => { timer.resume(); setIsPaused(false); }} />
+      )}
+      {showHelp && (
+        <HelpModal
+          onClose={() => {
+            setShowHelp(false);
+            if (!isComplete && !isPaused) timer.resume();
+          }}
+        />
+      )}
+      {showSettings && (
+        <SettingsModal
+          onClose={() => {
+            setShowSettings(false);
+            if (!isComplete && !isPaused) timer.resume();
+          }}
+        />
+      )}
       {showModal && (
         <CompletionModal
           timeMs={timer.elapsed}
